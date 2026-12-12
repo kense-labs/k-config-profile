@@ -1,9 +1,22 @@
 # k-config-profile
 
-**规划中 · Planned** · K0212 · P2 · [MIT](LICENSE)
+K0212 · 运行环境切换 · **实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的运行环境切换库，属于「数据格式与安全 / 配置与参数」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+按点分名称选择单父环境，沿祖先链由根向子覆盖，保存层序与原行号。检测重名、未知环境、所选继承环和同层冲突。整次成功后才替换旧快照。未激活环境不校验内部字段，不支持多重继承或文件监听。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/config.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用与验证
 
-This is a proposed K library. No runtime or release is available yet.
+在消费项目运行 `k add kense-labs/k-config-profile` 和 `k lock`，然后在源码中使用 `import config_profile;`。
+
+[实现](config_profile.k) · [端到端示例](tests/e2e.k) · [验证记录与反例](verification/README.md)
+
+~~~sh
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+~~~
+
+三个环境所有字段存在子集、四个选择及四种父环境，按独立优先级判断最终值、来源、缺失和循环。端到端另测三层覆盖、重复键定位、旧快照保留及空层切换。
+
+[设计](DESIGN.md)、[接口草案](API.md)和[验收规划](ACCEPTANCE.md)保留立项时的约定。已验证边界以当前证据为准。
