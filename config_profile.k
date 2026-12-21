@@ -2,10 +2,10 @@ namespace config_profile;
 import std;
 struct Entry { key: u8[..127] = "", value: u8[..1023] = "", layer: i64 = 0, line: i64 = 0 }
 struct Problem { key: u8[..127] = "", line: i64 = 0, layer: i64 = 0 }
-fn problem(err: Problem&, key: const u8[:], line: i64, layer: i64, code: i64) -> i64 {
+inline fn problem(err: Problem&, key: const u8[:], line: i64, layer: i64, code: i64) -> i64 {
     err.key = key[0..(if key.len > 127 { 127 } else { key.len })]; err.line = line; err.layer = layer; return code;
 }
-fn valid_key(key: const u8[:]) -> bool {
+inline fn valid_key(key: const u8[:]) -> bool {
     if key.len == 0 || key.len > 127 { return false; }
     var first = true; for c in key {
         if c == 46 { if first { return false; } first = true; continue; }
@@ -13,7 +13,7 @@ fn valid_key(key: const u8[:]) -> bool {
     }
     return !first;
 }
-fn lookup(rows: const Entry[:], key: const u8[:]) -> i64 {
+inline fn lookup(rows: const Entry[:], key: const u8[:]) -> i64 {
     for i in rows.len { if rows[i].key[..] == key { return i; } } return -1;
 }
 fn check_rows(rows: const Entry[:], err: Problem&) -> i64 {
@@ -24,8 +24,8 @@ fn check_rows(rows: const Entry[:], err: Problem&) -> i64 {
 }
 struct Profile { name: u8[..127], parent: u8[..127] = "", line: i64 = 0 }
 struct Field { profile: u8[..127], entry: Entry }
-fn profile_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "invalid entry"; } if rc == 2 { return "duplicate key"; } if rc == 3 { return "unknown profile"; } if rc == 4 { return "inheritance cycle"; } return "invalid declaration"; }
-fn find(profiles: const Profile[:], name: const u8[:]) -> i64 { for i in profiles.len { if profiles[i].name[..] == name { return i; } } return -1; }
+inline fn profile_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "invalid entry"; } if rc == 2 { return "duplicate key"; } if rc == 3 { return "unknown profile"; } if rc == 4 { return "inheritance cycle"; } return "invalid declaration"; }
+inline fn find(profiles: const Profile[:], name: const u8[:]) -> i64 { for i in profiles.len { if profiles[i].name[..] == name { return i; } } return -1; }
 // Materialize only ancestors of the selected profile. Layer zero is the oldest ancestor.
 fn select_profile(profiles: const Profile[:], fields: const Field[:], name: const u8[:], out: Entry[>..]&, err: Problem&) -> i64 {
     for i in profiles.len { let p = profiles[i];
