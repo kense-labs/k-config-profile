@@ -3,7 +3,10 @@
 建议导入名为 `config_profile`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-select_profile(input, options) -> Result
+select_profile(profiles, fields, name, out, err) -> i64
+has_profile(profiles, name) -> bool
+profile_depth(profiles, name) -> i64
+is_ancestor(profiles, ancestor, child) -> bool
 profile_diagnostic(error) -> Diagnostic
 ```
 

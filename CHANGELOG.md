@@ -2,6 +2,14 @@
 
 All notable changes to `k-config-profile` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- `has_profile`, `profile_depth`, and `is_ancestor` for profile lookup and inheritance chain queries.
+
+### Changed
+- Avoided full `Profile` and `Field` struct copies in `select_profile` loops.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
