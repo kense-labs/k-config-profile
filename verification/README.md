@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `a6f699dfb591971af9689b44d90ad4be42f6d72a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `95bb42358c3ef7ba02c315ea5f90f0760cacc150`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为按点分名称选择单父环境，沿祖先链由根向子覆盖，保存层序与原行号。检测重名、未知环境、所选继承环和同层冲突。整次成功后才替换旧快照。未激活环境不校验内部字段，不支持多重继承或文件监听。
-- [独立判据及枚举](model.k) 生成 128 个观察值，期望为真的有 80 个，为假的有 48 个。
+- [独立判据及枚举](model.k) 生成 129 个观察值，期望为真的有 81 个，为假的有 48 个。
 - 输入边界为三个环境所有字段存在子集、四个选择及四种父环境，按独立优先级判断最终值、来源、缺失和循环。端到端另测三层覆盖、重复键定位、旧快照保留及空层切换。
-- 契约文件 SHA-256 为 `01ad434431ee7b878a8bc016d3289425459d2e97abadc086990a57aaf470ba1d`。
+- 契约文件 SHA-256 为 `a2509a6ac5ae55d8f385d9990eb71be994ad9e15c06fba6e888f652162e3ba21`。
 
 ## 结果
 
 ```text
-states: 255 generated, 128 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=127 Evaluate=127
-VERDICT: PASS
 states: 257 generated, 129 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=128 Evaluate=128
+VERDICT: PASS
+states: 259 generated, 130 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=129 Evaluate=129
 VERDICT: PASS
 ```
 
